@@ -36,7 +36,7 @@ There is no solar panel: it would be small, shaded by fur and easy to bite.
 
 ## Contents
 
-[Which pets it suits](#which-pets-it-suits) · [How far it reaches](#how-far-it-reaches) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting the collar](#fitting-the-collar) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[Which pets it suits](#which-pets-it-suits) · [How far it reaches](#how-far-it-reaches) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting the collar](#fitting-the-collar) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [Packaging](#packaging) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -319,6 +319,12 @@ The collar keeps within 30 seconds of sending a day, which is The Things Network
 
 For a print whose layers stick badly, the side bite comes out at 0.7 and the branch at 0.9, which means that it breaks. Drops, the screws, the seal and the buckle were not simulated.
 
+## Packaging
+
+![The open box from above, with the pet finder collar and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 175 x 150 x 85 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 **Untested so far:** the print, the wiring, the radio range on an animal, how well it finds satellites on a neck, water, real bites, comfort, the buckle and the battery life.
@@ -344,6 +350,7 @@ For a print whose layers stick badly, the side bite comes out at 0.7 and the bra
 | [`hardware`](hardware) | STL, 3MF and STEP files, the parametric source, the strength tests and the circuit board (`pcb`) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
