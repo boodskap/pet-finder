@@ -1,0 +1,12 @@
+partdown 3
+part "Clamp screw" {
+  bought
+  designation "M2.5 × 14 mm pan head screw, stainless"
+  material "304 stainless"
+  color "#c9ccd1"
+  sketch head_plan on xy { head = circle(d: 4.7 mm) }
+  head = extrude(head_plan, 1.8 mm)
+  sketch shank_plan on xy { shank = circle(d: 2.4 mm) }
+  shank = extrude(shank_plan, 14 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

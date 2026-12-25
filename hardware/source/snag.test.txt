@@ -1,0 +1,65 @@
+{
+ "title": "Caught on a branch",
+ "format": "5.158",
+ "target": 2,
+ "body": "clamp",
+ "inputs": [
+  "clamp.plate_t",
+  "clamp.strap_w",
+  "shell.in_l"
+ ],
+ "partMaterial": "PC",
+ "madeFor": {
+  "loads": "source=d13cme6o2166136261;axis=z;parts=7n5jg,1,0 cpspi,1,0 czyni,4,4 i603r,1,0 m2odk,1,0 ojxsz,1,1 p1bpw,1,1 pqqrd,1,0 stak5,1,0 utlxr,1,0 zco49,1,0;czyni:contact=-36.7,36.7,-32.3,-32.3,27.7,27.7,-27.7,-27.7,32.3,32.3 -21.7,21.7,-17.3,-17.3,12.7,12.7,-12.7,-12.7,17.3,17.3 -9,-3.8,-8.8,-8.8,-8.8,-8.8,-3.8,-3.8,-3.8,-3.8;ojxsz:contact=-36.7,36.7,-36.7,36.7 -21.7,21.7,-21.7,21.7 -9,-3.8,-3.8,-3.8;p1bpw:contact=-36.7,36.7,-36.7,36.7 -21.7,21.7,-10,10 -9,-3.8,-5.2,-3.8;czyni:material=304 stainless;clamp.plate_t @ clamp.plate_t:mm1:3.4 @ clamp.plate_t=3.4;clamp.strap_w @ clamp.strap_w:mm1:21 @ clamp.strap_w=21;shell.in_l @ shell.in_l:mm1:65 @ shell.in_l=65;7n5jg:layout=3190,0,0,0,11.6,73.4,43.4,5.2;p1bpw:layout=3000,0,0,0,-4.5,73.4,43.4,5.2;#=yvri8z",
+  "touches": "0=1;0:czyni=1;1=1;1:czyni=1;2=1;2:czyni=1;3=1;3:czyni=1;4=1;4:p1bpw=1",
+  "strength": "formed=",
+  "answer": "source=d13cme6o2166136261;axis=z;solid=2643945309;strength=2868427870;up=[0,0,1];asked=461462382;seconds=6"
+ },
+ "partBox": [
+  [-36.7,-21.7,-9],
+  [36.7,21.7,-3.8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [27.35,12.35,-7] to [32.65,17.65,-7] 0t7z-seke-58-apd1-r11b-@yrt6"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [-32.65,12.35,-7] to [-27.35,17.65,-7] 0t7z-bkrc-58-5fmg-8bec-@3kcz"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [-32.65,-17.65,-7] to [-27.35,-12.35,-7] 0t7z-lbb2-58-r11b-apd1-@riwo"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [27.35,-17.65,-7] to [32.65,-12.35,-7] 0t7z-em1k-58-8bec-5fmg-@iqgp"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Strap",
+   "faces": [
+    "ribs flat [0,0,1] from [-24.5,-10.5,-5.2] to [-23.5,10.5,-5.2] 0t7z-k4dz-100-oqa6-vwyz-@zf0k",
+    "ribs flat [0,0,1] from [-12.5,-10.5,-5.2] to [-11.5,10.5,-5.2] 0t7z-qu18-100-mtow-vwyz-@zf0k",
+    "ribs flat [0,0,1] from [-0.5,-10.5,-5.2] to [0.5,10.5,-5.2] 0t7z-btwd-100-oqa6-wsnb-@zf0k",
+    "ribs flat [0,0,1] from [11.5,-10.5,-5.2] to [12.5,10.5,-5.2] 0t7z-vq3e-100-vwyz-knzl-@zf0k",
+    "ribs flat [0,0,1] from [23.5,-10.5,-5.2] to [24.5,10.5,-5.2] 0t7z-6prf-100-wsnb-vwyz-@zf0k"
+   ],
+   "force": [0,0,"-150 N"]
+  }
+ ]
+}

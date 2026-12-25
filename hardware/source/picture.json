@@ -1,0 +1,244 @@
+{
+  "model": "model.json",
+  "out": ".",
+  "hide": [],
+  "looks": {
+    "shell": "blue",
+    "gasket": "rubber",
+    "usb_plug": "orange",
+    "strap": "#d9773f",
+    "battery": "lipo",
+    "radio": "xiao_radio",
+    "gps_board": "pcb",
+    "gps_antenna": "cream",
+    "lora_antenna": "black",
+    "screws": "steel"
+  },
+  "cutaway": {
+    "hide": [
+      "screws",
+      "lora_antenna",
+      "strap"
+    ],
+    "cut": [
+      "shell",
+      "gasket",
+      "base",
+      "clamp",
+      "usb_plug"
+    ],
+    "plane": {
+      "axis": "y",
+      "at": -13,
+      "remove": "-"
+    },
+    "view": [
+      0.3,
+      -1,
+      0.35
+    ],
+    "scene": [
+      {
+        "name": "neck",
+        "cylinder": [
+          52,
+          78
+        ],
+        "axis": "y",
+        "at": [
+          0,
+          0,
+          -61.3
+        ],
+        "look": "#b98d5f"
+      },
+      {
+        "name": "loop",
+        "cylinder": [
+          65,
+          20
+        ],
+        "axis": "y",
+        "at": [
+          0,
+          0,
+          -56.7
+        ],
+        "look": "#d9773f",
+        "holes": [
+          {
+            "at": [
+              0,
+              0,
+              -56.7
+            ],
+            "radius": 63.4,
+            "axis": "y"
+          },
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "radius": 36.6,
+            "length": 60,
+            "axis": "z"
+          }
+        ]
+      }
+    ],
+    "labels": {
+      "shell": [
+        "Hard cap",
+        "covers the top and sides"
+      ],
+      "gps_antenna": [
+        "Satellite antenna",
+        "has to face the sky"
+      ],
+      "gps_board": [
+        "Satellite receiver",
+        "rests while the pet rests"
+      ],
+      "battery": [
+        "LiPo battery",
+        "behind a second wall"
+      ],
+      "radio": [
+        "XIAO + LoRa radio",
+        "feels movement, sends"
+      ],
+      "gasket": [
+        "Rubber seal",
+        "against rain and splashes"
+      ],
+      "clamp": [
+        "Strap clamp",
+        "smooth toward the neck"
+      ],
+      "usb_plug": [
+        "Rubber plug",
+        "USB-C, off the pet only"
+      ],
+      "neck": [
+        "The pet's neck",
+        ""
+      ],
+      "loop": [
+        "Breakaway collar",
+        "pulls open if it catches"
+      ]
+    }
+  },
+  "exploded": {
+    "hide": [],
+    "rows": [
+      [
+        "shell",
+        "usb_plug"
+      ],
+      [
+        "gps_antenna",
+        "radio"
+      ],
+      [
+        "gps_board",
+        "lora_antenna",
+        "battery"
+      ],
+      [
+        "gasket"
+      ],
+      [
+        "base"
+      ],
+      [
+        "strap"
+      ],
+      [
+        "clamp"
+      ],
+      [
+        "screws"
+      ]
+    ],
+    "shift": {
+      "usb_plug": [
+        18,
+        0,
+        0
+      ],
+      "gps_board": [
+        -22,
+        0,
+        0
+      ],
+      "lora_antenna": [
+        0,
+        -14,
+        0
+      ],
+      "radio": [
+        14,
+        0,
+        0
+      ]
+    },
+    "view": [
+      0.45,
+      -1,
+      0.5
+    ],
+    "labels": {
+      "shell": [
+        "Shell",
+        "printed in PC"
+      ],
+      "usb_plug": [
+        "USB plug",
+        "printed in TPU"
+      ],
+      "gps_antenna": [
+        "Satellite antenna",
+        "comes with the L76K"
+      ],
+      "gps_board": [
+        "Satellite receiver",
+        "Seeed L76K for XIAO"
+      ],
+      "radio": [
+        "XIAO Sense + LoRa",
+        "Wio-SX1262, 865 MHz"
+      ],
+      "battery": [
+        "LiPo battery",
+        "500 mAh, protected"
+      ],
+      "lora_antenna": [
+        "LoRa antenna",
+        "865 MHz, thin"
+      ],
+      "gasket": [
+        "Seal",
+        "printed in TPU"
+      ],
+      "base": [
+        "Base",
+        "printed in PC"
+      ],
+      "strap": [
+        "Collar strap",
+        "20 mm, breakaway buckle"
+      ],
+      "clamp": [
+        "Strap clamp",
+        "printed in PC"
+      ],
+      "screws": [
+        "Four screws",
+        "M2.5 × 14 mm"
+      ]
+    }
+  }
+}

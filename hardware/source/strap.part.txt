@@ -1,0 +1,14 @@
+partdown 3
+part "Breakaway collar" {
+  bought
+  designation "20 mm nylon collar with a safety buckle that pulls open"
+  mass 20 g
+  color "#e07a3f"
+  // rough: a straight piece of the strap. The real one closes around the neck
+  param length = 150 mm in 80..300 mm "Length shown"
+  param width = 20 mm in 10..21 mm "Width"
+  param thick = 1.4 mm in 0.8..2.4 mm "Thickness"
+  sketch plan on xy { band = rect(length, width) }
+  band = extrude(plan, thick)
+  frame top = place(origin: [0, 0, thick], z: [0, 0, 1])
+}

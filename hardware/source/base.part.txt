@@ -1,0 +1,22 @@
+partdown 3
+part "Base" {
+  use shell = part("shell.part")
+  use gasket = part("gasket.part")
+  material "PC"
+  color "#ece9e1"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG", warning "Weaker, not tested"
+  param thick = 2.6 mm in 2.4..5 mm "Thickness"
+  // Closes the shell, and keeps the strap and the screws away from the battery
+  sketch plate_plan on xy(-gasket.thick) { outline = rect(shell.x1 - shell.x0, 2 * shell.y1, center: [(shell.x0 + shell.x1) / 2, 0], corner: 5 mm) }
+  plate = extrude(plate_plan, thick, down: true)
+  // Two bars inside the long walls: a second wall between teeth and the battery
+  sketch bar_plan on plate.start { bars = rect(shell.in_l - 2 * shell.boss - 0.8 mm, 2 mm, center: [0, shell.in_w / 2 - 1.2 mm]) + rect(shell.in_l - 2 * shell.boss - 0.8 mm, 2 mm, center: [0, 1.2 mm - shell.in_w / 2]) }
+  bars = extrude(bar_plan, gasket.thick + 7 mm)
+  // Room for the shell's inner wall
+  sketch gap_plan on xz { gap = rect(3 mm, 12 mm, center: [9.6 mm, 6.3 mm]) }
+  divider_gap = cut(gap_plan)
+  screw_holes = hole(plate.start, at: shell.screw_points, d: 2.9 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

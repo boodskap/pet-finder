@@ -1,0 +1,14 @@
+partdown 3
+part "Controller and LoRa radio" {
+  bought
+  designation "Seeed XIAO nRF52840 Sense and Wio-SX1262 for XIAO"
+  mass 9 g
+  color "#3b5b7a"
+  // rough: outline only. About 14 mm with usual pin sockets, and room for wires. The weight is an estimate
+  param x = 21 mm in 1..100 mm "Length"
+  param y = 18 mm in 0.5..100 mm "Width"
+  param z = 16 mm in 1..60 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 1 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}

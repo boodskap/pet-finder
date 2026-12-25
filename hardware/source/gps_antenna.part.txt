@@ -1,0 +1,14 @@
+partdown 3
+part "Satellite antenna" {
+  bought
+  designation "Active antenna that comes with the L76K module"
+  mass 16 g
+  color "#d9cfae"
+  // rough: size from the data sheet, 25 x 25 x 8.5 mm. The weight is an estimate
+  param x = 25 mm in 1..100 mm "Length"
+  param y = 25 mm in 0.5..100 mm "Width"
+  param z = 8.5 mm in 1..60 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 1.5 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}

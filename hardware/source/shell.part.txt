@@ -1,0 +1,66 @@
+partdown 3
+part "Shell" {
+  // why: PC holds a hard bite above the battery in the simulation, PETG does not
+  material "PC"
+  color "#2f7fb8"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG", warning "Weaker against bites above the battery"
+
+  param in_l = 65 mm in 65..90 mm "Length inside, along the strap"
+  param in_w = 35 mm in 35..50 mm "Width inside"
+  param in_h = 19.6 mm in 18..30 mm "Height inside"
+  param wall = 4.2 mm in 3..6 mm "Side walls"
+  param end_wall = 4.2 mm in 3.4..6 mm "Wall with the USB opening"
+  param roof = 3.6 mm in 2.4..6 mm "Roof"
+  // rough: measure your radio boards, their stack height differs with the pin sockets
+  param usb_z = 10 mm in 7..12 mm "USB opening, height above the base"
+  let boss = 5.2 mm
+  let screw_x = in_l / 2 - 2.5 mm
+  let screw_y = in_w / 2 - 2.5 mm
+  let x0 = -in_l / 2 - wall
+  let x1 = in_l / 2 + end_wall
+  let y1 = in_w / 2 + wall
+  let top_z = in_h + roof
+  let outline_shape = formula(is: rect(x1 - x0, 2 * y1, center: [(x0 + x1) / 2, 0], corner: 5 mm))
+  let corner_posts = formula(g, is: rect(2 * boss + 2 * g, 2 * boss + 2 * g, center: [in_l / 2, in_w / 2]))
+  // What is open inside: the room without its four screw posts
+  let room_shape = formula(g, is: rect(in_l - 2 * g, in_w - 2 * g, corner: 0.5 mm) - corner_posts(g) - mirror(corner_posts(g), across: y) - mirror(corner_posts(g), across: x) - mirror(mirror(corner_posts(g), across: x), across: y))
+  let screw_points = [[screw_x, screw_y, 0], [-screw_x, screw_y, 0], [-screw_x, -screw_y, 0], [screw_x, -screw_y, 0]]
+
+  // One closed cap over everything, so that rain and teeth find no joint on the outside
+  sketch skin_plan on xy { outline = outline_shape() }
+  skin = extrude(skin_plan, top_z)
+  // No sharp edge toward the pet, and a clean first layer
+  crown = chamfer(edges(skin.top, skin.sides), 2.4 mm)
+  // Room for the electronics, open toward the neck
+  sketch room_plan on skin.bottom { room = room_shape(0 mm) }
+  room = cut(room_plan, depth: in_h)
+  // Strong corner where the walls meet the roof, for bites and knocks
+  roof_corner = chamfer(edges(room.floor, room.walls), 2 mm)
+  // Inner wall between the battery and the radio. It holds the roof and both long walls against teeth
+  sketch divider_plan on yz(8.6 mm) {
+    wall_shape = rect(in_w + 1 mm, in_h + 0.4 mm, center: [0, 0.6 mm + (in_h + 0.4 mm) / 2])
+    // The wires go through here
+    gate = rect(12 mm, 14 mm, center: [0, 0], corner: 2 mm)
+    outline = wall_shape - gate
+  }
+  divider = extrude(divider_plan, 2 mm)
+  // The base screws go in here
+  pilots = hole(skin.bottom, at: screw_points, d: 2.1 mm, depth: 10 mm)
+
+  // Opening for a USB-C plug, and a recess that hides the rubber plug from teeth
+  let plug_shape = formula(g, is: rect(15 mm + 2 * g, 11.6 mm + 2 * g, center: [0, usb_z], corner: 3 mm) + rect(6 mm + 2 * g, 5 mm + 2 * g, center: [-9 mm, usb_z], corner: 1.5 mm) + slot(from: [0, usb_z], to: [10.4 mm, usb_z], width: 5 mm + 2 * g))
+  sketch recess_plan on skin.right { recess = plug_shape(0.25 mm) }
+  plug_recess = cut(recess_plan, depth: 1.3 mm)
+  sketch usb_plan on skin.right { opening = rect(12.6 mm, 9 mm, center: [0, usb_z], corner: 2 mm) }
+  usb_opening = cut(usb_plan, depth: end_wall + 0.5 mm)
+  // Blind seat for the peg that keeps the plug from getting lost
+  sketch peg_plan on skin.right { seat = circle(d: 3.2 mm, center: [10.4 mm, usb_z]) }
+  peg_seat = cut(peg_plan, depth: 2.6 mm)
+  // Room for a fingernail behind the plug's tab
+  sketch nail_plan on skin.right { nail = rect(4 mm, 5 mm, center: [-11 mm, usb_z], corner: 1 mm) }
+  nail_notch = cut(nail_plan, depth: 2.2 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(skin.top, at: [0, 0])
+}

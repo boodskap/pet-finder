@@ -1,0 +1,14 @@
+partdown 3
+part "LoRa antenna" {
+  bought
+  designation "865 MHz antenna, thin and flexible"
+  mass 2 g
+  color "#4a4f55"
+  // rough: the seller does not state its size
+  param x = 34 mm in 1..100 mm "Length"
+  param y = 0.8 mm in 0.5..100 mm "Width"
+  param z = 10 mm in 1..60 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 0.2 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Satellite receiver" {
+  bought
+  designation "Seeed L76K GNSS module for XIAO, without its sockets"
+  mass 3 g
+  color "#2a2d33"
+  // rough: outline from the data sheet, with room for wires. The weight is an estimate
+  param x = 4 mm in 1..100 mm "Length"
+  param y = 21 mm in 0.5..100 mm "Width"
+  param z = 18 mm in 1..60 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 0.5 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}
