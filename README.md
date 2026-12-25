@@ -106,7 +106,7 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 - PC needs a hot nozzle, usually a closed printer, dry filament and fresh air in the room. Follow the filament maker's instructions.
 - **Layers that do not stick well are the weak point.** Print a spare shell and squeeze it hard in a vice, in a bag and with eye protection on. Print again if it splits between layers.
 - Smooth every edge that can touch the pet.
-- **Do not use print files from before 23:50 India time on 25 December 2026.** Their USB opening was in the wrong place. The shell, base, seal, clamp and plug have all changed: print them as one set.
+- **Do not use print files from the first version (22:55 India time on 25 December 2026).** Their USB opening was in the wrong place. The shell, base, seal, clamp and plug have all changed: print them as one set.
 
 ## Wiring
 
