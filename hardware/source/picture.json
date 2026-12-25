@@ -8,7 +8,7 @@
     "usb_plug": "orange",
     "strap": "#d9773f",
     "battery": "lipo",
-    "radio": "xiao_radio",
+    "radio": "#2f6b4a",
     "gps_board": "pcb",
     "gps_antenna": "cream",
     "lora_antenna": "black",
@@ -106,8 +106,8 @@
         "behind a second wall"
       ],
       "radio": [
-        "XIAO + LoRa radio",
-        "feels movement, sends"
+        "Two radio boards",
+        "on edge, our board between"
       ],
       "gasket": [
         "Rubber seal",
@@ -209,7 +209,7 @@
       ],
       "radio": [
         "XIAO Sense + LoRa",
-        "Wio-SX1262, 865 MHz"
+        "our circuit board between"
       ],
       "battery": [
         "LiPo battery",

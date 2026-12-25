@@ -12,14 +12,14 @@
  ],
  "partMaterial": "PC",
  "madeFor": {
-  "loads": "source=d13cme6o2166136261;axis=z;parts=cpspi,1,1 czyni,4,4 i603r,1,1 m2odk,1,1 ojxsz,1,1 p1bpw,1,0 pqqrd,1,1 stak5,1,1 utlxr,1,1 x1gv9,1,0 zco49,1,1;cpspi:contact=-36.7,36.7,-22.5,2.5 -21.7,21.7,-11.9,13.1 0,23.2,10.6,19.1;czyni:contact=-36.7,36.7,-32.3,-32.3,27.7,27.7,-27.7,-27.7,32.3,32.3 -21.7,21.7,-17.3,-17.3,12.7,12.7,-12.7,-12.7,17.3,17.3 0,23.2,0,0,0,0,7,7,7,7;i603r:contact=-36.7,36.7,10.9,31.9 -21.7,21.7,-9,9 0,23.2,1,17;m2odk:contact=-36.7,36.7,-26.6,7.4 -21.7,21.7,-16.6,-15.8 0,23.2,7.2,17.2;ojxsz:contact=-36.7,36.7,-36.7,36.7 -21.7,21.7,-21.7,21.7 0,23.2,0,7;pqqrd:contact=-36.7,36.7,-36.3,36.3 -21.7,21.7,-21.3,21.3 0,23.2,0,0;stak5:contact=-36.7,36.7,-26.9,8.1 -21.7,21.7,-15,15 0,23.2,0.2,5.7;utlxr:contact=-36.7,36.7,-31.4,-27.4 -21.7,21.7,-10.5,10.5 0,23.2,0.3,18.3;zco49:contact=-36.7,36.7,33.5,36.7 -21.7,21.7,-12,12.9 0,23.2,4.2,15.8;ojxsz:material=PC;czyni:material=304 stainless;shell.in_l @ shell.in_l:mm1:65 @ shell.in_l=65;shell.in_w @ shell.in_w:mm1:35 @ shell.in_w=35;shell.in_h @ shell.in_h:mm1:19.6 @ shell.in_h=19.6;shell.wall @ shell.wall:mm1:4.2 @ shell.wall=4.2;shell.roof @ shell.roof:mm1:3.6 @ shell.roof=3.6;ojxsz:layout=3190,0,0,0,1.6,73.4,43.4,23.2;#=1sblnh3",
+  "loads": "source=d1onwnk2166136261;axis=z;parts=cpspi,1,1 czyni,4,4 i603r,1,1 m2odk,1,1 ojxsz,1,1 p1bpw,1,0 pqqrd,1,1 stak5,1,1 utlxr,1,1 x1gv9,1,0 zco49,1,1;cpspi:contact=-37.2,37.2,-22.5,2.5 -21.7,21.7,-11.9,13.1 0,23.2,10.6,19.1;czyni:contact=-37.2,37.2,-32.8,-32.8,28.2,28.2,-28.2,-28.2,32.8,32.8 -21.7,21.7,-17.3,-17.3,12.7,12.7,-12.7,-12.7,17.3,17.3 0,23.2,0,0,0,0,7,7,7,7;i603r:contact=-37.2,37.2,11,33.8 -21.7,21.7,-11.9,8.2 0,23.2,0,17.7;m2odk:contact=-37.2,37.2,-26.6,7.4 -21.7,21.7,-16.6,-15.8 0,23.2,7.2,17.2;ojxsz:contact=-37.2,37.2,-37.2,37.2 -21.7,21.7,-21.7,21.7 0,23.2,0,7;pqqrd:contact=-37.2,37.2,-36.8,36.8 -21.7,21.7,-21.3,21.3 0,23.2,0,0;stak5:contact=-37.2,37.2,-26.9,8.1 -21.7,21.7,-15,15 0,23.2,0.2,5.7;utlxr:contact=-37.2,37.2,-31.4,-27.4 -21.7,21.7,-10.5,10.5 0,23.2,0.3,18.3;zco49:contact=-37.2,37.2,34,37.2 -21.7,21.7,-4.9,16.1 0,23.2,1.5,16.1;ojxsz:material=PC;czyni:material=304 stainless;shell.in_l @ shell.in_l:mm1:66 @ shell.in_l=66;shell.in_w @ shell.in_w:mm1:35 @ shell.in_w=35;shell.in_h @ shell.in_h:mm1:19.6 @ shell.in_h=19.6;shell.wall @ shell.wall:mm1:4.2 @ shell.wall=4.2;shell.roof @ shell.roof:mm1:3.6 @ shell.roof=3.6;ojxsz:layout=3230,0,0,0,1.6,74.4,43.4,23.2;#=152izs3",
   "touches": "0=0.8;0:ojxsz=0.8;0:czyni=0.8;1=0.8;1:ojxsz=0.8;1:czyni=0.8;2=0.8;2:ojxsz=0.8;2:czyni=0.8;3=0.8;3:ojxsz=0.8;3:czyni=0.8;4=0.38;4:ojxsz=0.38",
   "strength": "formed=",
-  "answer": "source=d13cme6o2166136261;axis=z;solid=1016635810;strength=862034249;up=[0,0,1];asked=3098746724;seconds=17"
+  "answer": "source=d1onwnk2166136261;axis=z;solid=3997418629;strength=862034249;up=[0,0,1];asked=1630945938;seconds=14"
  },
  "partBox": [
-  [-36.7,-21.7,0],
-  [36.7,21.7,23.2]
+  [-37.2,-21.7,0],
+  [37.2,21.7,23.2]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -29,25 +29,25 @@
   {
    "name": "Screw 1",
    "faces": [
-    "pilots hole [0,0,1] from [28.95,13.95,0] to [31.05,16.05,10] 0t7z-seke-313-cy2f-6cah-@6dmy"
+    "pilots hole [0,0,1] from [29.45,13.95,0] to [31.55,16.05,10] 0t7z-seke-313-4424-8uzs-@6dmy"
    ]
   },
   {
    "name": "Screw 2",
    "faces": [
-    "pilots hole [0,0,1] from [-31.05,13.95,0] to [-28.95,16.05,10] 0t7z-bkrc-313-eiha-wu2y-@99ep"
+    "pilots hole [0,0,1] from [-31.55,13.95,0] to [-29.45,16.05,10] 0t7z-bkrc-313-cnjl-um7n-@99ep"
    ]
   },
   {
    "name": "Screw 3",
    "faces": [
-    "pilots hole [0,0,1] from [-31.05,-16.05,0] to [-28.95,-13.95,10] 0t7z-lbb2-313-6cah-cy2f-@s1xo"
+    "pilots hole [0,0,1] from [-31.55,-16.05,0] to [-29.45,-13.95,10] 0t7z-lbb2-313-8uzs-4424-@s1xo"
    ]
   },
   {
    "name": "Screw 4",
    "faces": [
-    "pilots hole [0,0,1] from [28.95,-16.05,0] to [31.05,-13.95,10] 0t7z-em1k-313-wu2y-eiha-@awb7"
+    "pilots hole [0,0,1] from [29.45,-16.05,0] to [31.55,-13.95,10] 0t7z-em1k-313-um7n-cnjl-@awb7"
    ]
   }
  ],
@@ -55,7 +55,7 @@
   {
    "name": "Branch",
    "faces": [
-    "skin flat [0,-1,0] from [-31.7,-21.7,0] to [31.7,-21.7,20.8] 0t7z-lpm3-100-@jdpb"
+    "skin flat [0,-1,0] from [-32.2,-21.7,0] to [32.2,-21.7,20.8] 0t7z-lpm3-100-@jdpb"
    ],
    "force": [0,"150 N",0]
   }

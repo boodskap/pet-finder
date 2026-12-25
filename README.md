@@ -36,7 +36,7 @@ There is no solar panel: it would be small, shaded by fur and easy to bite.
 
 ## Contents
 
-[Which pets it suits](#which-pets-it-suits) · [How far it reaches](#how-far-it-reaches) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting the collar](#fitting-the-collar) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[Which pets it suits](#which-pets-it-suits) · [How far it reaches](#how-far-it-reaches) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Fitting the collar](#fitting-the-collar) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -44,7 +44,7 @@ There is no solar panel: it would be small, shaded by fur and easy to bite.
 
 ![Exploded view with every part named](docs/images/exploded.png)
 
-The collar strap runs between the base and the clamp, so a pull goes along the strap and not through the electronics. The battery lies behind the outer wall and a second wall, away from the USB opening. The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the buckle and the wires are left out.
+The collar strap runs between the base and the clamp, so a pull goes along the strap and not through the electronics. The battery lies behind the outer wall and a second wall, away from the USB opening. The pictures are drawn from the 3D model. The radio boards stand on edge with [our circuit board](#circuit-board) between them. Small details on the bought boards are simplified, and the buckle and the wires are left out.
 
 ## Which pets it suits
 
@@ -52,7 +52,7 @@ The collar strap runs between the base and the clamp, so a pull goes along the s
 
 - [A study of cats in 2015](https://doi.org/10.1071/WR14160) advised that a collar stay at or below 2% of body weight. We found no such study for dogs, so we use the same limit.
 - **Weigh your finished collar.** If it is more than 2% of the pet's weight, do not use it on that pet.
-- The unit is 73 × 43 × 32 mm. On a short or thin neck it can be in the way even if the weight is fine.
+- The unit is 74 × 43 × 32 mm. On a short or thin neck it can be in the way even if the weight is fine.
 - It is not for puppies that are still growing, for pets with neck, skin or breathing problems, or for pets that live or play with others that chew collars.
 
 ## How far it reaches
@@ -82,12 +82,14 @@ One collar costs about **₹4,400** in parts, plus about ₹500 for the case and
 | **Case and assembly** | | **500 (est.)** |
 | Polycarbonate (PC) filament, about 65 g, and TPU 95A filament, about 2 g | | 250 |
 | M2.5 × 14 mm pan head screws, stainless steel | 4 | 20 |
-| Foam tape, epoxy, thin wire, heat-shrink | | 230 |
+| Foam tape in 1 mm and 3 mm, epoxy, thin wire, heat-shrink | | 230 |
 
 - **It must be the Sense version.** The plain XIAO nRF52840 has no accelerometer.
 - The L76K module was out of stock at DigiKey India when we looked. Check stock before you order the rest.
 - Check that a thin LoRa antenna for 865 MHz and pin headers come with the boards. If not, add about ₹150 (est.).
 - **Use the protected 500 mAh cell of this size.** A larger one does not fit and takes away the room that a cell needs to swell.
+
+The [circuit board](#circuit-board) is optional and not in these prices. It needs two 1×7 pin headers with **long pins**, at least 8 mm below the black part, and four small parts from its [parts list](hardware/pcb/fabrication/pet_finder_parts_list.csv).
 
 You also need a soldering iron, a multimeter, a kitchen scale, a luggage scale, a USB-C cable and a USB charger.
 
@@ -104,6 +106,7 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 - PC needs a hot nozzle, usually a closed printer, dry filament and fresh air in the room. Follow the filament maker's instructions.
 - **Layers that do not stick well are the weak point.** Print a spare shell and squeeze it hard in a vice, in a bag and with eye protection on. Print again if it splits between layers.
 - Smooth every edge that can touch the pet.
+- **Do not use print files from before 23:50 India time on 25 December 2026.** Their USB opening was in the wrong place. The shell, base, seal, clamp and plug have all changed: print them as one set.
 
 ## Wiring
 
@@ -129,6 +132,32 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 3. **Check it with a meter,** with no battery and no USB. Between D0 and 3V3 it must not read about 10 kΩ. If it does, D0 still touches the radio board.
 4. Do not solder pin sockets to the L76K module: with them it is too thick for the case. Solder the five wires straight to it. Leave its 5V and RST free.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It measures 18 × 21 mm and **sits between the XIAO and the LoRa board**, because the case has no room for them side by side. The XIAO's long pins go through it and on into the LoRa board's sockets. The board adds protection against a battery that is connected the wrong way round, and two capacitors.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**To order it,** send [the Gerber files](hardware/pcb/fabrication/pet_finder_gerbers.zip) to a board maker: 2 layers, 1.6 mm, lead-free finish. The [schematic](hardware/pcb/fabrication/pet_finder_schematic.pdf), [assembly drawing](hardware/pcb/fabrication/pet_finder_assembly_drawing.pdf), [parts list](hardware/pcb/fabrication/pet_finder_parts_list.csv) and [placement file](hardware/pcb/fabrication/pet_finder_placement.csv) are beside it, and [`hardware/pcb`](hardware/pcb) opens in KiCad 9. Measure your LoRa board's sockets first: we assumed 8.5 mm.
+
+**To build it,** in this order:
+
+1. Solder the four small parts on the top side, or have the board maker do it.
+2. Put the wires in **from the LoRa side** and solder them on the top side: the five to the L76K (3V3, GND, RX, TX, WUP) and the two of the battery's plug lead (BATTERY + and −). Cut the ends to 1.5 mm or less, because the XIAO comes above them.
+3. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down.
+4. Put the XIAO on the top side with its long pins, its USB socket at the end marked USB and the BAT wires through the two inner holes. Check that nothing touches, then solder all pins and the two wires.
+5. **Cut the D0 pin flush under the board** (the square hole beside "D0 CUT"), and stick a piece of Kapton tape over it. Leave all other pins long.
+6. Plug the LoRa board on from below, with its button at the USB end. All seven pins of the one row and six of the other must go into the sockets.
+7. Before the battery goes anywhere near, check with a meter that BATTERY + and −, 3V3 and GND, and 5V and GND are not joined, and that D0 to 3V3 does not read about 10 kΩ.
+8. Give it power from USB first, without the battery. Then check the battery's polarity with a meter and plug it in, without USB. The protection does not replace this check.
+
+The case below fits both ways of building.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit both antennas before you power it.**
@@ -147,7 +176,7 @@ The green light blinks once when the radio works. Five red blinks mean that the 
 
 Test everything on the table first: load the program, take the parts outside, and see a position on the receiver's web page. **Finish all soldering before the battery goes near the case.**
 
-1. Fix the radio stack in the small room of the shell with foam tape, with its USB-C socket at the opening. Try a cable before you fix it.
+1. Put the XIAO and its LoRa board **on edge** into the small room of the shell, with the USB-C socket in the upright opening and the LoRa board against the printed stop. Fill the gaps with foam tape, also on the XIAO's side, so that nothing can move. Without our circuit board, put about 3 mm more foam behind the LoRa board. **Try a cable before you fix it.**
 2. Stick the satellite antenna flat under the roof of the large room, with its receiving side (plain ceramic or plastic, not the metal side) towards the roof. Nothing of metal may lie between it and the roof.
 3. Stick the L76K module upright against the end wall, and the LoRa antenna along the long side wall, away from the battery.
 4. Lead the wires through the gate in the middle wall. No wire may lie where a wall or a screw comes down.
@@ -284,9 +313,9 @@ The collar keeps within 30 seconds of sending a day, which is The Things Network
 |---|---|
 | Bite from above, 300 N on a 5 mm spot | 2.7 |
 | Bite from the side, 300 N on a 5 mm spot | 2.0 |
-| Caught on a branch, 150 N on the strap | 2.6 |
+| Caught on a branch, 150 N on the strap | 2.4 |
 | Pulled sideways, 150 N | 10 |
-| Lying on it, 200 N for 1,000 hours | 9.6 |
+| Lying on it, 200 N for 1,000 hours | 9.5 |
 
 For a print whose layers stick badly, the side bite comes out at 0.7 and the branch at 0.9, which means that it breaks. Drops, the screws, the seal and the buckle were not simulated.
 
@@ -294,7 +323,7 @@ For a print whose layers stick badly, the side bite comes out at 0.7 and the bra
 
 **Untested so far:** the print, the wiring, the radio range on an animal, how well it finds satellites on a neck, water, real bites, comfort, the buckle and the battery life.
 
-- **Make it lighter.** One circuit board with the radio, the satellite chip and the charger could halve the size and open it to smaller dogs and cats.
+- **Make it lighter.** One circuit board with its own certified radio module, the satellite chip and the charger, in place of today's three bought boards, could halve the size and open it to smaller dogs and cats.
 - **Cut the satellite module's power** with a small transistor, and keep only its memory alive. That could nearly double the battery life.
 - **Encrypt the home link** and give each unit its own secret key.
 - **Add a way to reach further,** such as LTE-M or NB-IoT, for pets that leave the radio's range.
@@ -312,7 +341,7 @@ For a print whose layers stick badly, the side bite comes out at 0.7 and the bra
 |---|---|
 | [`firmware/pet_finder`](firmware/pet_finder) | The program. `pet_finder.ino` and `collar_watch.h` are about pets, `satellites.h` and `nmea.h` read the L76K. `wake_up.h`, `vibration.h` and `shake_math.h` come from the [shake sensor](https://github.com/boodskap/shake-sensor). `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, the parametric source and the strength tests |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the parametric source, the strength tests and the circuit board (`pcb`) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

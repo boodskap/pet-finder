@@ -8,19 +8,19 @@ part "USB plug" {
   let face = shell.x1
   // Flush lid with a tab to pull at, and a thin neck that works as a hinge
   sketch flange_plan on yz(face - 1.2 mm) {
-    lid = rect(15 mm, 11.6 mm, center: [0, shell.usb_z], corner: 3 mm)
-    tab = rect(6 mm, 5 mm, center: [-9 mm, shell.usb_z], corner: 1.5 mm)
-    neck = slot(from: [0, shell.usb_z], to: [10.4 mm, shell.usb_z], width: 5 mm)
+    lid = rect(11.6 mm, 14.6 mm, center: [shell.usb_y, shell.usb_z], corner: 3 mm)
+    tab = rect(5 mm, 6 mm, center: [shell.usb_y + 7 mm, shell.usb_z], corner: 1.5 mm)
+    neck = slot(from: [shell.usb_y, shell.usb_z], to: [shell.usb_y - 9 mm, shell.usb_z], width: 5 mm)
     outline = lid + tab + neck
   }
   flange = extrude(flange_plan, 1.2 mm)
   // Peg that is glued into the shell, so the plug stays with the collar
-  sketch peg_plan on flange.start { peg = circle(d: 3 mm, center: [-10.4 mm, shell.usb_z]) }
+  sketch peg_plan on flange.start { peg = circle(d: 3 mm, center: [9 mm - shell.usb_y, shell.usb_z]) }
   peg = extrude(peg_plan, 1.1 mm)
   // Body that grips the opening
-  sketch body_plan on flange.start { body = rect(12.6 mm, 9 mm, center: [0, shell.usb_z], corner: 2 mm) }
+  sketch body_plan on flange.start { body = rect(9 mm, 12.6 mm, center: [-shell.usb_y, shell.usb_z], corner: 2 mm) }
   body = extrude(body_plan, 2 mm)
   lead_in = chamfer(edges(body.end, body.sides), 0.5 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(flange.end, at: [0, shell.usb_z])
+  frame print_bed = place(flange.end, at: [shell.usb_y, shell.usb_z])
 }

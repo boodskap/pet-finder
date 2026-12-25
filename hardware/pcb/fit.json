@@ -1,0 +1,6 @@
+{
+ "case": "../pet_finder.step",
+ "z": 0,
+ "place": {"at": [21.8, -0.3, 8.8], "x": [0, 0, 1], "y": [1, 0, 0], "up": [0, 1, 0]},
+ "ignore": ["Controller and LoRa radio"]
+}

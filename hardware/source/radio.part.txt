@@ -1,14 +1,30 @@
 partdown 3
 part "Controller and LoRa radio" {
   bought
-  designation "Seeed XIAO nRF52840 Sense and Wio-SX1262 for XIAO"
-  mass 9 g
+  designation "Seeed XIAO nRF52840 Sense and Wio-SX1262 for XIAO, with the circuit board between them"
+  mass 12 g
   color "#3b5b7a"
-  // rough: outline only. About 14 mm with usual pin sockets, and room for wires. The weight is an estimate
-  param x = 21 mm in 1..100 mm "Length"
-  param y = 18 mm in 0.5..100 mm "Width"
-  param z = 16 mm in 1..60 mm "Height"
-  sketch plan on xy { outline = rect(x, y, corner: 1 mm) }
-  body = extrude(plan, z)
-  frame foot = place(body.bottom, at: [0, 0])
+  // rough: outlines from Seeed's drawings. The height of the sockets (8.5 mm) and the weight are estimates.
+  // The boards stand on edge: x is the long way with the USB socket at +x, y goes from the LoRa board to the XIAO
+  sketch carrier_plan on xy(-8.95 mm) { outline = rect(21.00 mm, 1.60 mm, center: [0.000 mm, 0.800 mm]) }
+  carrier = extrude(carrier_plan, 17.90 mm)
+  sketch pins_low_plan on xy(-8.870000000000001 mm) { outline = rect(17.70 mm, 13.64 mm, center: [0.000 mm, -2.680 mm]) }
+  pins_low = extrude(pins_low_plan, 2.50 mm)
+  sketch pins_high_plan on xy(6.37 mm) { outline = rect(17.70 mm, 13.64 mm, center: [0.000 mm, -2.680 mm]) }
+  pins_high = extrude(pins_high_plan, 2.50 mm)
+  sketch xiao_plan on xy(-8.89 mm) { outline = rect(20.96 mm, 1.20 mm, center: [0.000 mm, 4.740 mm]) }
+  xiao = extrude(xiao_plan, 17.78 mm)
+  sketch usb_socket_plan on xy(-4.47 mm) { outline = rect(7.30 mm, 3.20 mm, center: [8.200 mm, 6.940 mm]) }
+  usb_socket = extrude(usb_socket_plan, 8.94 mm)
+  sketch shield_plan on xy(-6.1 mm) { outline = rect(10.40 mm, 1.60 mm, center: [-1.400 mm, 6.140 mm]) }
+  shield = extrude(shield_plan, 12.20 mm)
+  sketch lora_plan on xy(-8.94 mm) { outline = rect(21.54 mm, 1.20 mm, center: [-0.180 mm, -10.100 mm]) }
+  lora = extrude(lora_plan, 17.88 mm)
+  sketch lora_can_plan on xy(-5.5 mm) { outline = rect(11.60 mm, 2.80 mm, center: [-4.600 mm, -8.100 mm]) }
+  lora_can = extrude(lora_can_plan, 11.00 mm)
+  sketch tails_low_plan on xy(-8.02 mm) { outline = rect(16.00 mm, 0.90 mm, center: [0.000 mm, -11.150 mm]) }
+  tails_low = extrude(tails_low_plan, 0.80 mm)
+  sketch tails_high_plan on xy(7.22 mm) { outline = rect(16.00 mm, 0.90 mm, center: [0.000 mm, -11.150 mm]) }
+  tails_high = extrude(tails_high_plan, 0.80 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
 }
