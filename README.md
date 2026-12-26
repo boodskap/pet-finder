@@ -4,6 +4,10 @@ A collar unit for a dog that finds its own position by satellite and sends it ov
 
 ![The unit on a collar, around a stand-in for the pet's neck](docs/images/collar.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > **For pets of 10 kg or more, never for following people.** It is too heavy for cats and small dogs. Putting a tracker on a person without their consent can be a crime.
 >
@@ -134,9 +138,7 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#pet-finder-collar).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It measures 18 × 21 mm and **sits between the XIAO and the LoRa board**, because the case has no room for them side by side. The XIAO's long pins go through it and on into the LoRa board's sockets. The board adds protection against a battery that is connected the wrong way round, and two capacitors.
 
