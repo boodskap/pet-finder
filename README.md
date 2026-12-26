@@ -12,8 +12,11 @@ A collar unit for a dog that finds its own position by satellite and sends it ov
 > **For pets of 10 kg or more, never for following people.** It is too heavy for cats and small dogs. Putting a tracker on a person without their consent can be a crime.
 >
 > **It only works inside your receiver's range.** A pet that runs further away sends nothing that you can hear. Keep the name tag and the microchip.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
 >
-> It is a proof of concept that a company can take further. The program compiles and its logic is tested on a computer. The strength was simulated. Nothing has been printed, wired or worn by an animal yet. Have someone qualified check the design and the wiring, and ask your vet, before a pet wears it.
+> Ask your vet before a pet wears it.
 
 ## What it does
 
