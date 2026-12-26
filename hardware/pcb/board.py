@@ -2,8 +2,7 @@
 collar's case. x and y are the board's own, from its middle, seen from the XIAO's side. The USB socket is toward +y."""
 from boardkit import Board, run
 b = Board("pet_finder", "Pet finder collar board", outline=[(-8.95, -10.5), (8.95, -10.5), (8.95, 10.5), (-8.95, 10.5)], radius=1.5,
-          texts=[("LoRa ON THIS SIDE", 0, 9.4, {"back": True, "size": 0.8}), ("Pet finder v0.1", 0, 7.2, {"back": True, "size": 0.8}),
-                 ("PROTOTYPE", 0, 5.4, {"back": True, "size": 0.8}), ("NOT TESTED", 1.4, 3.6, {"back": True, "size": 0.8})],
+          texts=[("LoRa ON THIS SIDE", 0, 9.4, {"back": True, "size": 0.8}), ("Pet finder v0.1", 0, 7.2, {"back": True, "size": 0.8})],
           notes=["Pins as in pet_finder.ino: D0 wakes the satellite receiver (LOW = rest), D6 sends to it, D7 listens.",
                  "The XIAO's long pins go on through this board into the LoRa board's sockets below: D1 to D5, D8 to D10, 3V3, GND and 5V.",
                  "D0 must NOT reach the LoRa board: cut that pin flush under this board."])

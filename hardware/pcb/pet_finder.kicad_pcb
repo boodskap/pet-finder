@@ -1832,30 +1832,6 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "PROTOTYPE"
-		(at 150 94.6 0)
-		(layer "B.SilkS")
-		(uuid "920b39c4-3029-44de-818c-1098b9dd9264")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "NOT TESTED"
-		(at 151.4 96.4 0)
-		(layer "B.SilkS")
-		(uuid "c6de7d6e-c3df-4871-bc0e-58ff5e8277ba")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
 	(segment
 		(start 150.65 93.2)
 		(end 150.65 96.1017)
