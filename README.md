@@ -145,6 +145,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/pet_finder_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **To order it,** send [the Gerber files](hardware/pcb/fabrication/pet_finder_gerbers.zip) to a board maker: 2 layers, 1.6 mm, lead-free finish. The [schematic](hardware/pcb/fabrication/pet_finder_schematic.pdf), [assembly drawing](hardware/pcb/fabrication/pet_finder_assembly_drawing.pdf), [parts list](hardware/pcb/fabrication/pet_finder_parts_list.csv) and [placement file](hardware/pcb/fabrication/pet_finder_placement.csv) are beside it, and [`hardware/pcb`](hardware/pcb) opens in KiCad 9. Measure your LoRa board's sockets first: we assumed 8.5 mm.
 
 **To build it,** in this order:
